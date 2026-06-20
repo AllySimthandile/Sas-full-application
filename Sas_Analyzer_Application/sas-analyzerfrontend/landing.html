@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e5797"/>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231e88e5' rx='15'/%3E%3Ctext x='50' y='68' font-size='50' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'%3ESAS%3C/text%3E%3Ccircle cx='80' cy='25' r='12' fill='%23ff9800'/%3E%3Ctext x='80' y='30' font-size='12' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'%3EAI%3C/text%3E%3C/svg%3E" type="image/svg+xml"/>
+    <title>SAS Auto Analyzer - AI-Powered Code Analysis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a1a;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: #1e88e5;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #1a1a1a;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%231e88e5" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #1e88e5;
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #1976d2;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 136, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: white;
+            border: 2px solid #1a1a1a;
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: #1a1a1a;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #f0f8ff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid #e3f2fd;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(30, 136, 229, 0.15);
+            border-color: #1e88e5;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #1e88e5;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: linear-gradient(135deg, #bbdefb 0%, #e3f2fd 100%);
+            padding: 80px 20px;
+        }
+
+        .steps {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #1a1a1a;
+            color: #1e88e5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .step p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Extension Guide */
+        .extension-guide {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+        }
+
+        .guide-box {
+            background: #f0f8ff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px solid #1e88e5;
+        }
+
+        .guide-steps {
+            margin-top: 30px;
+        }
+
+        .guide-step {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #1e88e5;
+            display: flex;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+
+        .guide-step:hover {
+            box-shadow: 0 5px 20px rgba(30, 136, 229, 0.15);
+            transform: translateX(5px);
+        }
+
+        .guide-step-number {
+            width: 40px;
+            height: 40px;
+            background: #1e88e5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .guide-step-content {
+            flex: 1;
+        }
+
+        .guide-step-content h3 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .guide-step-content p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: #1e88e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 136, 229, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #e3f2fd;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer a {
+            color: #1e88e5;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .nav-buttons {
+                gap: 10px;
+            }
+
+            .nav-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>SAS Auto Analyzer</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AI-Powered SAS Code Analysis</h1>
+            <p>Transform your SAS code with intelligent analysis. Get instant insights, best practices, and optimization suggestions powered by advanced AI.</p>
+            <div class="hero-buttons">
+                <a href="auth.html" class="btn-primary">
+                    <i class="fas fa-rocket"></i> Get Started Free
+                </a>
+                <a href="sas-auto-analyzer-extension.zip" download class="btn-secondary">
+                    <i class="fas fa-download"></i> Download Chrome Extension
+                </a>
+                <a href="#extension" class="btn-secondary">
+                    <i class="fas fa-puzzle-piece"></i> Install Guide
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose SAS Auto Analyzer?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Analysis</h3>
+                <p>Advanced AI analyzes your SAS code for quality, performance, and best practices automatically.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Instant Results</h3>
+                <p>Get comprehensive analysis results in seconds, not minutes. No waiting, no delays.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h3>Chrome Extension</h3>
+                <p>Seamless integration with SAS OnDemand. One-click analysis directly from your editor.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure & Private</h3>
+                <p>Your code is encrypted and never stored. Analysis is performed securely in real-time.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Learn & Improve</h3>
+                <p>Understand why changes are suggested. Improve your SAS programming skills with every analysis.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>100% Free</h3>
+                <p>No credit card required. All features available at no cost. Forever free for students.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Install Extension</h3>
+                <p>Add our Chrome extension in 30 seconds</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Write SAS Code</h3>
+                <p>Code in SAS OnDemand as usual</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Click Analyze</h3>
+                <p>One click to send code to AI</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Get Insights</h3>
+                <p>Receive detailed analysis instantly</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extension Installation Guide -->
+    <section id="extension" class="extension-guide">
+        <h2 class="section-title">Install Chrome Extension</h2>
+        <div class="guide-box">
+            <p style="text-align: center; font-size: 18px; color: #555; margin-bottom: 10px;">
+                Follow these steps to install the extension and start analyzing your SAS code!
+            </p>
+
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="guide-step-number">1</div>
+                    <div class="guide-step-content">
+                        <h3>Download the Extension</h3>
+                        <p>Click the button below to download the Chrome extension ZIP file. Extract it to a folder on your computer where you can easily find it.</p>
+                        <a href="sas-auto-analyzer-extension.zip" download class="download-btn" style="font-size: 18px; padding: 18px 32px;">
+                            <i class="fas fa-download"></i> Download Chrome Extension (ZIP)
+                        </a>
+                        <p style="margin-top: 20px; font-size: 14px; color: #c62828; background: #ffebee; padding: 12px; border-radius: 6px; border-left: 3px solid #f44336;">
+                            <i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> After downloading, extract the ZIP file and remember where you saved it!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="guide-step-number">2</div>
+                    <div class="guide-step-content">
+                        <h3>Open Chrome Browser</h3>
+                        <p>Open Google Chrome and type <code>chrome://extensions</code> in the address bar, then press Enter. This will take you to the Chrome Extensions management page.</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="guide-step-number">3</div>
+                    <div class="guide-step-content">
+                        <h3>Enable Developer Mode</h3>
+                        <p>In the top-right corner of the extensions page, find the <strong>"Developer mode"</strong> toggle switch and turn it ON. This allows you to load custom extensions.</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="guide-step-number">4</div>
+                    <div class="guide-step-content">
+                        <h3>Click "Load unpacked"</h3>
+                        <p>After enabling Developer mode, three buttons will appear at the top-left: "Load unpacked", "Pack extension", and "Update". Click the <strong>"Load unpacked"</strong> button.</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="guide-step-number">5</div>
+                    <div class="guide-step-content">
+                        <h3>Select the Extension Folder</h3>
+                        <p>A file browser will open. Navigate to where you extracted the ZIP file and <strong>select the folder</strong> (the folder that contains <code>manifest.json</code>, <code>content.js</code>, and <code>background.js</code>). Click "Select Folder".</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="guide-step-number">6</div>
+                    <div class="guide-step-content">
+                        <h3>Extension is Ready!</h3>
+                        <p>You should now see <strong>"SAS Auto Analyzer"</strong> listed in your extensions with an "Enabled" toggle. The extension is now active and will work automatically when you open SAS OnDemand!</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="guide-step-number">7</div>
+                    <div class="guide-step-content">
+                        <h3>Use in SAS OnDemand</h3>
+                        <p>Go to <strong>SAS OnDemand</strong> and open the code editor. You'll see a <strong>"🔍 SAS"</strong> button right after the "Maximize view" button in the toolbar. Click it to access <strong>Analyze Code</strong> and <strong>Help</strong>. No backend setup needed - everything is hosted and ready!</p>
+                        <p style="margin-top: 10px; font-size: 13px; color: #1e88e5;">
+                            <i class="fas fa-info-circle"></i> <strong>Tip:</strong> If you don't see the button in the toolbar, look for a floating button in the bottom-right corner of the screen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 20px; background: rgba(30, 136, 229, 0.1); border-left: 4px solid #1e88e5; border-radius: 8px;">
+                <h3 style="color: #1e88e5; margin-bottom: 10px;"><i class="fas fa-lightbulb"></i> Important Notes</h3>
+                <ul style="line-height: 2; color: #555;">
+                    <li>The "🔍 SAS" button <strong>only appears</strong> when you're in the SAS code editor</li>
+                    <li><strong>No backend setup needed</strong> - Everything is hosted and ready to use</li>
+                    <li>Copy your code first (Ctrl+A, Ctrl+C) before clicking "Analyze Code"</li>
+                    <li>The extension works exclusively with SAS OnDemand for Students</li>
+                    <li>Keep the extension enabled in chrome://extensions</li>
+                    <li>Button appears after the "Maximize view" button in the toolbar</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SAS Auto Analyzer. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 14px; opacity: 0.8;">
+            Powered by AI | Built for SAS Learners
+        </p>
+    </footer>
+
+    <!-- Smooth Scroll Script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

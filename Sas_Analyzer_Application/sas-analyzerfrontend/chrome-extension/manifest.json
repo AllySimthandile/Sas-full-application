@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "SAS Auto Analyzer",
+  "version": "1.0.0",
+  "description": "Automatically analyzes SAS code from SAS OnDemand for Students",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://allyhope22-sasanalyzer.hf.space/*",
+    "http://localhost:8000/*",
+    "https://*.vercel.app/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.sas.ondemand.sas.com/*",
+        "https://*.oda.sas.com/*",
+        "https://*.sas.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html"
+}

@@ -1,0 +1,22 @@
+/* SAS Auto Analyzer - Content Styles */
+
+.sas-analyzer-menu {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.sas-analyzer-item:hover {
+  background: #f0f0f0 !important;
+}
+
+#sasAnalyzerBtn {
+  transition: all 0.2s ease;
+}
+
+#sasAnalyzerBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#sasAnalyzerBtn:active {
+  transform: translateY(0);
+}

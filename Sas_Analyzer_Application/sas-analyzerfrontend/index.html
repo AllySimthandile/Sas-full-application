@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d47a1"/>
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231e88e5' rx='15'/><text x='50' y='70' font-size='50' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'>SAS</text><circle cx='80' cy='25' r='12' fill='%23ff9800'/><text x='80' y='30' font-size='12' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'>AI</text></svg>"/>
+    <title>SAS Code Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Dark Mode (Default) - Pure Black with Light Blue Accents */
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-primary: #5b9bd5;
+            --accent-secondary: #7bb3e0;
+            --accent-gradient: linear-gradient(135deg, #5b9bd5 0%, #4a8bc7 100%);
+            --border-color: #5b9bd5;
+            --code-bg: #0d0d0d;
+            --report-bg: #0a0a0a;
+            --shadow: 0 0 15px rgba(91, 155, 213, 0.3), 0 0 30px rgba(91, 155, 213, 0.1);
+            --card-glow: 0 0 20px rgba(91, 155, 213, 0.4), 0 0 40px rgba(91, 155, 213, 0.15);
+            --success: #4caf50;
+            --warning: #ff9800;
+            --error: #f44336;
+        }
+
+        [data-theme="light"] {
+            /* Light Mode - Professional Light Blue Theme */
+            --bg-primary: #f0f6fc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5a5a5a;
+            --accent-primary: #2b5797;
+            --accent-secondary: #3a6ca5;
+            --accent-gradient: linear-gradient(135deg, #2b5797 0%, #1e3f6f 100%);
+            --border-color: #d0dbe7;
+            --code-bg: #1e1e1e;
+            --report-bg: #f5f9ff;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --success: #2e7d32;
+            --warning: #e65100;
+            --error: #c62828;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 25px 30px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            box-shadow: var(--card-glow);
+            border: 1px solid var(--border-color);
+        }
+
+        .header-left h1 {
+            font-size: 2.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-left h1 i {
+            font-size: 0.8em;
+            color: var(--accent-primary);
+        }
+
+        .header-left p {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            box-shadow: 0 0 8px rgba(91, 155, 213, 0.2);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-secondary);
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(91, 155, 213, 0.4);
+        }
+
+        .theme-toggle:hover i {
+            color: white;
+        }
+
+        .theme-toggle i {
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border-radius: 6px;
+            padding: 25px;
+            box-shadow: var(--card-glow);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 0 25px rgba(91, 155, 213, 0.5), 0 0 50px rgba(91, 155, 213, 0.2);
+            border-color: var(--accent-secondary);
+        }
+
+        .panel h2 {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel h2 .icon {
+            color: var(--accent-primary);
+            font-size: 1em;
+            width: 20px;
+            display: inline-block;
+        }
+
+        .code-display {
+            background: var(--code-bg);
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 4px;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 10px rgba(91, 155, 213, 0.2);
+        }
+
+        .report-display {
+            background: var(--report-bg);
+            padding: 20px;
+            border-radius: 4px;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 10px rgba(91, 155, 213, 0.2);
+        }
+
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn-get-report {
+            background: var(--accent-primary);
+            color: white;
+            border: 1px solid var(--accent-secondary);
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(91, 155, 213, 0.3);
+            transition: all 0.2s ease;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .btn-get-report:hover:not(:disabled) {
+            background: var(--accent-secondary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(91, 155, 213, 0.5);
+        }
+
+        .btn-get-report:active:not(:disabled) {
+            background: var(--accent-primary);
+            box-shadow: 0 0 8px rgba(91, 155, 213, 0.3);
+        }
+
+        .btn-get-report:disabled {
+            background: #555555;
+            border-color: #444444;
+            cursor: not-allowed;
+            opacity: 0.5;
+            box-shadow: none;
+        }
+
+        .status-message {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 20px 0;
+            min-height: 30px;
+            font-weight: 500;
+        }
+
+        .status-message.waiting {
+            color: var(--warning);
+        }
+
+        .status-message.analyzing {
+            color: var(--accent-secondary);
+            animation: pulse 1.5s infinite;
+        }
+
+        .status-message.done {
+            color: var(--success);
+        }
+
+        .status-message.error {
+            color: var(--error);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .placeholder {
+            color: var(--text-secondary);
+            font-style: italic;
+            text-align: center;
+            padding: 60px 20px;
+            opacity: 0.6;
+        }
+
+        .code-info {
+            margin-top: 15px;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 8px rgba(91, 155, 213, 0.15);
+        }
+
+        .code-info i {
+            color: var(--accent-primary);
+            font-size: 14px;
+        }
+
+        .code-info .info-label {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .code-info .info-value {
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        .quick-guide {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: var(--card-glow);
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .quick-guide h3 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+
+        .quick-guide p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .quick-guide ul {
+            margin-left: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .quick-guide-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .download-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .extension-token-panel {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .extension-token-panel h4 {
+            color: var(--text-primary);
+            font-size: 0.95em;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .extension-token-panel .extension-token-note {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 0 0 10px 0;
+            line-height: 1.5;
+        }
+
+        .extension-token-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .extension-token-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 12px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-extension-secondary {
+            background: #495057 !important;
+            border-color: #3d4349 !important;
+        }
+
+        #extensionTokenFeedback {
+            font-size: 12px;
+            margin-top: 8px;
+            min-height: 18px;
+            color: var(--success);
+        }
+
+        @media (max-width: 968px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .header-left h1 {
+                font-size: 2em;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--card-glow);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h2 {
+            color: var(--text-primary);
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-close:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group label i {
+            margin-right: 5px;
+            color: var(--accent-primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(91, 155, 213, 0.3);
+        }
+
+        .form-actions {
+            margin-top: 25px;
+        }
+
+        .form-actions button {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-chart-line"></i> SAS Code Analyzer</h1>
+                <p>AI-Powered Code Analysis for SAS Studio</p>
+            </div>
+            <div class="header-right">
+                <div id="userInfo" style="display: flex; align-items: center; gap: 15px;">
+                    <span id="usernameDisplay" style="color: var(--text-secondary); font-size: 14px;"></span>
+                    <button id="btnLogout" class="theme-toggle" style="background: #dc3545; border-color: #c82333;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                    <button id="btnThemeToggle" class="theme-toggle">
+                        <i class="fas fa-sun" id="themeIcon"></i>
+                        <span id="themeText">Light Mode</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btnGetReport" class="btn-get-report">
+                <i class="fas fa-file-alt"></i> Get Analysis Report
+            </button>
+            <button id="btnSASSettings" class="btn-get-report" style="margin-left: 10px; background: #6c757d; border-color: #5a6268;">
+                <i class="fas fa-cog"></i> SAS Settings
+            </button>
+        </div>
+
+        <div class="quick-guide">
+            <h3><i class="fas fa-link" style="color: var(--accent-primary);"></i> Connect SAS OnDemand + Extension</h3>
+            <p>Use this quick setup once, then analysis works from the Chrome extension in SAS OnDemand.</p>
+            <ul>
+                <li>Download the extension folder from this repository (chrome-extension folder).</li>
+                <li>Open <code>chrome://extensions</code> and enable Developer mode.</li>
+                <li>Click <strong>Load unpacked</strong> and select the chrome-extension folder.</li>
+                <li>Copy your <strong>extension token</strong> below → Chrome → Extensions → SAS Auto Analyzer → <strong>Options</strong> → paste into JWT.</li>
+                <li>Open SAS OnDemand editor and use the <strong>SAS Analyzer</strong> menu.</li>
+                <li>Set your SAS account in <strong>SAS Settings</strong> above.</li>
+            </ul>
+            <div class="extension-token-panel">
+                <h4><i class="fas fa-key" style="color: var(--accent-primary);"></i> Extension login token (JWT)</h4>
+                <p class="extension-token-note">
+                    Same token your browser uses for this dashboard. Paste it in the extension Options so SAS OnDemand can submit code to your account. Treat it like a password — do not share or screen-share it.
+                </p>
+                <div class="extension-token-row">
+                    <input type="password" id="extensionTokenDisplay" class="extension-token-input" readonly autocomplete="off" spellcheck="false" placeholder="Log in again if empty"/>
+                    <button type="button" id="btnToggleExtensionToken" class="btn-get-report btn-extension-secondary">Show</button>
+                    <button type="button" id="btnCopyExtensionToken" class="btn-get-report">
+                        <i class="fas fa-copy"></i> Copy token
+                    </button>
+                </div>
+                <div id="extensionTokenFeedback" aria-live="polite"></div>
+            </div>
+            <div class="quick-guide-actions">
+                <a href="sas-auto-analyzer-extension.zip" download class="btn-get-report download-link-btn" style="background: #1e88e5; border-color: #1976d2;">
+                    <i class="fas fa-download"></i> Download Chrome Extension (ZIP)
+                </a>
+                <a href="download-extension.html" class="btn-get-report download-link-btn" target="_blank">
+                    <i class="fas fa-book"></i> Full Install Guide
+                </a>
+            </div>
+        </div>
+
+        <!-- SAS Settings Modal -->
+        <div id="sasSettingsModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-server"></i> SAS OnDemand Configuration</h2>
+                    <button id="btnCloseModal" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="sasConfigForm">
+                        <div class="form-group">
+                            <label for="sasEmail"><i class="fas fa-envelope"></i> SAS Email</label>
+                            <input type="email" id="sasEmail" placeholder="your-email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sasPassword"><i class="fas fa-lock"></i> SAS Password</label>
+                            <input type="password" id="sasPassword" placeholder="Enter your SAS password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sasRegion"><i class="fas fa-globe"></i> SAS Region</label>
+                            <select id="sasRegion" required>
+                                <option value="">Select your region</option>
+                                <option value="united_states">United States</option>
+                                <option value="europe">Europe</option>
+                                <option value="asia_pacific">Asia Pacific</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-get-report">
+                                <i class="fas fa-save"></i> Save Configuration
+                            </button>
+                        </div>
+                    </form>
+                    <div id="sasConfigStatus" class="status-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <div class="main-layout">
+            <div class="panel">
+                <h2><i class="fas fa-file-code icon"></i> Your SAS Code</h2>
+                <div id="codeDisplay" class="code-display">
+                    <div class="placeholder">Use the SAS Studio extension to send your code for analysis</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2><i class="fas fa-clipboard-check icon"></i> AI Analysis Report</h2>
+                <div id="reportDisplay" class="report-display">
+                    <div class="placeholder">Analysis report will appear here after processing</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js?v=4"></script>
+</body>
+</html>
+
+

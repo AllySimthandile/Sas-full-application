@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    canvas { margin: 10px; }
+    .instructions { margin: 20px 0; line-height: 1.8; }
+    button { padding: 10px 20px; background: #1e88e5; color: white; border: none; border-radius: 4px; cursor: pointer; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h2>SAS Auto Analyzer - Icon Generator</h2>
+  <div class="instructions">
+    <p>Click the button below to download the icons, then place them in the <code>icons/</code> folder:</p>
+  </div>
+  <canvas id="canvas16" width="16" height="16" style="display:none;"></canvas>
+  <canvas id="canvas48" width="48" height="48" style="display:none;"></canvas>
+  <canvas id="canvas128" width="128" height="128" style="display:none;"></canvas>
+  
+  <div>
+    <button onclick="downloadIcons()">Download Icons</button>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Background
+      ctx.fillStyle = '#1e88e5';
+      ctx.beginPath();
+      const radius = size * 0.15;
+      ctx.roundRect(0, 0, size, size, radius);
+      ctx.fill();
+      
+      // SAS text
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.5}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SAS', size / 2, size * 0.65);
+      
+      // AI badge
+      const badgeSize = size * 0.25;
+      ctx.fillStyle = '#ff9800';
+      ctx.beginPath();
+      ctx.arc(size * 0.78, size * 0.22, badgeSize / 2, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.15}px Arial`;
+      ctx.fillText('AI', size * 0.78, size * 0.23);
+    }
+
+    function downloadIcons() {
+      const sizes = [16, 48, 128];
+      sizes.forEach(size => {
+        const canvas = document.getElementById(`canvas${size}`);
+        drawIcon(canvas, size);
+        
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon${size}.png`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      });
+      
+      alert('Downloading icons... Please place them in the chrome-extension/icons/ folder');
+    }
+  </script>
+</body>
+</html>

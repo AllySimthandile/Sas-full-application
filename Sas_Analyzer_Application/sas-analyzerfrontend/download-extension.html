@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231e88e5' rx='15'/><text x='50' y='70' font-size='50' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'>SAS</text><circle cx='80' cy='25' r='12' fill='%23ff9800'/><text x='80' y='30' font-size='12' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'>AI</text></svg>"/>
+    <title>Download SAS Auto Analyzer Extension</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e88e5;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .download-box {
+            background: #f0f8ff;
+            padding: 40px;
+            border-radius: 15px;
+            border: 3px solid #1e88e5;
+            margin-bottom: 30px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 40px;
+            background: #1e88e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(30, 136, 229, 0.3);
+        }
+
+        .download-btn:hover {
+            background: #1976d2;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(30, 136, 229, 0.4);
+        }
+
+        .download-btn i {
+            font-size: 28px;
+        }
+
+        .steps {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .steps h3 {
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #1e88e5;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: #1e88e5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .step-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: left;
+            color: #856404;
+        }
+
+        .note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .footer a {
+            color: #1e88e5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .checklist {
+            text-align: left;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .checklist h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .checklist ul {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .checklist li:before {
+            content: '✅ ';
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 SAS Auto Analyzer</h1>
+        <p class="subtitle">Chrome Extension Download Page</p>
+
+        <div class="download-box">
+            <h2 style="color: #1a1a1a; margin-bottom: 20px;">Download Extension</h2>
+            <p style="color: #666; margin-bottom: 25px;">
+                Click the button below to download the Chrome extension ZIP file.<br>
+                After downloading, extract it to a folder you'll remember!
+            </p>
+            <a href="sas-auto-analyzer-extension.zip" download class="download-btn">
+                <i class="fas fa-download"></i>
+                Download Extension (ZIP)
+            </a>
+            <p style="margin-top: 20px; font-size: 14px; color: #c62828;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Important:</strong> Remember where you extract the files - you'll need this folder!
+            </p>
+        </div>
+
+        <div class="steps">
+            <h3>📖 Quick Installation Guide</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Download & Extract</h4>
+                    <p>Click the download button above and extract the ZIP file to a folder on your computer.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Open Chrome Extensions</h4>
+                    <p>Type <code>chrome://extensions</code> in Chrome's address bar and press Enter.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Enable Developer Mode</h4>
+                    <p>Turn ON the "Developer mode" toggle switch in the top-right corner.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Load the Extension</h4>
+                    <p>Click "Load unpacked", select the folder where you extracted the ZIP, and click "Select Folder".</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h4>Configure & Use</h4>
+                    <p>Click the extension icon → Options → Paste your JWT token → Save. Then use it in SAS OnDemand!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="note">
+            <strong>⚠️ Important Notes:</strong>
+            <ul style="margin-top: 10px; padding-left: 20px;">
+                <li>The extension works only on SAS OnDemand websites (*.sas.com)</li>
+                <li>You need a valid JWT token from your dashboard</li>
+                <li>The button appears automatically in the SAS editor</li>
+                <li>Keep the extension folder where you extracted it</li>
+            </ul>
+        </div>
+
+        <div class="checklist">
+            <h3>✅ What You Need:</h3>
+            <ul>
+                <li>Google Chrome browser</li>
+                <li>This ZIP file (downloaded above)</li>
+                <li>Your JWT token from the dashboard</li>
+                <li>Access to SAS OnDemand for Students</li>
+                <li>Internet connection</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p style="color: #666; margin-bottom: 15px;">
+                Need help? Visit our complete setup guide:
+            </p>
+            <a href="https://sas-analyzer-frontend.vercel.app/landing.html#extension" target="_blank">
+                📚 View Full Installation Guide
+            </a>
+            <p style="margin-top: 20px; color: #999; font-size: 14px;">
+                Dashboard: <a href="https://sas-analyzer-frontend.vercel.app" target="_blank">https://sas-analyzer-frontend.vercel.app</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

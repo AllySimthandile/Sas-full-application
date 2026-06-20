@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; background: #f5f5f5; }
+    .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h2 { color: #1e88e5; margin-bottom: 20px; }
+    button { padding: 15px 30px; background: #1e88e5; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 600; margin: 20px 0; }
+    button:hover { background: #1976d2; }
+    .info { background: #e3f2fd; padding: 15px; border-radius: 6px; margin: 20px 0; border-left: 4px solid #1e88e5; }
+    canvas { margin: 10px; display: none; }
+    .success { background: #e8f5e9; border-left-color: #4caf50; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>SAS Auto Analyzer - Icon Generator</h2>
+    
+    <div class="info">
+      <strong>📌 Instructions:</strong><br>
+      1. Click the "Generate & Download Icons" button below<br>
+      2. Three PNG files will download automatically (16x16, 48x48, 128x128)<br>
+      3. Place them in the <code>chrome-extension/icons/</code> folder<br>
+      4. Reload the extension in Chrome
+    </div>
+
+    <button onclick="generateAndDownload()">🎨 Generate & Download Icons</button>
+
+    <div id="status"></div>
+
+    <canvas id="canvas16" width="16" height="16"></canvas>
+    <canvas id="canvas48" width="48" height="48"></canvas>
+    <canvas id="canvas128" width="128" height="128"></canvas>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Background - blue rounded rectangle
+      ctx.fillStyle = '#1e88e5';
+      ctx.beginPath();
+      const radius = size * 0.15;
+      roundRect(ctx, 0, 0, size, size, radius);
+      ctx.fill();
+      
+      // SAS text
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.35}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SAS', size / 2, size * 0.65);
+      
+      // AI badge (small circle in top-right)
+      const badgeRadius = size * 0.12;
+      ctx.fillStyle = '#ff9800';
+      ctx.beginPath();
+      ctx.arc(size * 0.75, size * 0.25, badgeRadius, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // AI text in badge
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.12}px Arial`;
+      ctx.fillText('AI', size * 0.75, size * 0.26);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function generateAndDownload() {
+      const status = document.getElementById('status');
+      const sizes = [16, 48, 128];
+      
+      status.innerHTML = '<div class="info">Generating icons...</div>';
+      
+      // Draw on canvases
+      sizes.forEach(size => {
+        const canvas = document.getElementById(`canvas${size}`);
+        drawIcon(canvas, size);
+      });
+      
+      // Download each size
+      setTimeout(() => {
+        sizes.forEach((size, index) => {
+          setTimeout(() => {
+            const canvas = document.getElementById(`canvas${size}`);
+            canvas.toBlob(blob => {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `icon${size}.png`;
+              a.click();
+              URL.revokeObjectURL(url);
+            });
+          }, index * 200);
+        });
+        
+        status.innerHTML = `
+          <div class="info success">
+            <strong>✅ Icons generated successfully!</strong><br><br>
+            <strong>Next steps:</strong><br>
+            1. The 3 icon files should have downloaded (icon16.png, icon48.png, icon128.png)<br>
+            2. Move them to: <code>chrome-extension/icons/</code> folder<br>
+            3. Run the ZIP creation script again to include the icons<br>
+            4. Upload the new ZIP to your Vercel project
+          </div>
+        `;
+      }, 100);
+    }
+  </script>
+</body>
+</html>
